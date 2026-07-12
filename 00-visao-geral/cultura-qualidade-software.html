@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como Começar um Processo e Cultura de Qualidade de Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d14;
+    --bg-alt:#11141d;
+    --card:#161a26;
+    --card-border:#242a3a;
+    --text:#e8eaf0;
+    --text-dim:#9aa1b4;
+    --accent:#7c5cff;
+    --accent2:#22d3c7;
+    --accent3:#ff6b8a;
+    --warn:#ffb454;
+    --good:#4ade80;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(124,92,255,0.18), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(34,211,199,0.14), transparent 40%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.65;
+  }
+  h1,h2,h3,h4{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-0.01em;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  /* HERO */
+  .hero{padding:88px 0 56px;text-align:center;position:relative;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(124,92,255,0.12);
+    border:1px solid rgba(124,92,255,0.35);
+    color:#c9bfff;
+    font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;
+    padding:6px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .hero h1{font-size:44px;line-height:1.12;margin:0 0 18px;
+    background:linear-gradient(120deg,#fff 20%,#c9bfff 60%,#7fe8e0 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{font-size:18px;color:var(--text-dim);max-width:660px;margin:0 auto;}
+
+  /* NAV / TOC */
+  .toc{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    padding:24px 28px;
+    margin:40px 0 64px;
+  }
+  .toc h3{margin:0 0 14px;font-size:15px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em;}
+  .toc ol{margin:0;padding-left:20px;columns:2;column-gap:32px;}
+  .toc li{margin-bottom:8px;font-size:14.5px;}
+  .toc a{color:var(--text);text-decoration:none;border-bottom:1px dashed transparent;}
+  .toc a:hover{border-bottom-color:var(--accent2);color:var(--accent2);}
+
+  section{margin-bottom:64px;scroll-margin-top:24px;}
+  .tag{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;
+    color:var(--accent2);margin-bottom:10px;
+  }
+  h2.section-title{font-size:28px;margin:0 0 8px;display:flex;align-items:center;gap:12px;}
+  .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#0b0d14;font-family:'Manrope',sans-serif;font-weight:800;font-size:16px;
+    flex-shrink:0;
+  }
+  .subtitle{color:var(--text-dim);font-size:15.5px;margin:0 0 28px;max-width:680px;}
+
+  p{color:#d7dae4;}
+  strong{color:#fff;}
+
+  .card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px;}
+  .card{
+    background:var(--card);border:1px solid var(--card-border);border-radius:14px;
+    padding:20px 22px;
+  }
+  .card h4{font-size:16px;margin:0 0 8px;color:#fff;display:flex;align-items:center;gap:8px;}
+  .card p{margin:0;font-size:14px;color:var(--text-dim);}
+  .card .dot{width:8px;height:8px;border-radius:50%;background:var(--accent2);flex-shrink:0;}
+
+  table{width:100%;border-collapse:collapse;margin-top:20px;font-size:14px;}
+  thead th{
+    text-align:left;color:var(--text-dim);font-weight:600;font-size:12.5px;
+    text-transform:uppercase;letter-spacing:0.04em;
+    border-bottom:1px solid var(--card-border);padding:10px 14px;
+  }
+  tbody td{padding:14px;border-bottom:1px solid var(--card-border);color:#d7dae4;vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody td.metric-name{color:#fff;font-weight:600;white-space:nowrap;}
+  .table-wrap{background:var(--card);border:1px solid var(--card-border);border-radius:14px;overflow:hidden;padding:6px 8px;}
+
+  .pill{
+    display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;
+    text-transform:uppercase;letter-spacing:0.03em;
+  }
+  .pill.low{background:rgba(74,222,128,0.15);color:var(--good);}
+  .pill.med{background:rgba(255,180,84,0.15);color:var(--warn);}
+  .pill.high{background:rgba(255,107,138,0.15);color:var(--accent3);}
+
+  .timeline{position:relative;margin-top:28px;padding-left:28px;}
+  .timeline::before{
+    content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(180deg,var(--accent),var(--accent2));
+  }
+  .t-item{position:relative;margin-bottom:28px;}
+  .t-item::before{
+    content:"";position:absolute;left:-28px;top:4px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--accent2);
+  }
+  .t-item h4{margin:0 0 6px;font-size:16px;color:#fff;}
+  .t-item .phase-label{font-size:12px;color:var(--accent2);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;}
+  .t-item p{margin:6px 0 0;font-size:14.5px;color:var(--text-dim);}
+  .t-item ul{margin:8px 0 0;padding-left:18px;color:#d7dae4;font-size:14.5px;}
+  .t-item ul li{margin-bottom:4px;}
+
+  .callout{
+    border-left:3px solid var(--accent);
+    background:rgba(124,92,255,0.08);
+    padding:16px 20px;border-radius:0 10px 10px 0;margin-top:20px;
+    font-size:14.5px;color:#d7dae4;
+  }
+  .callout strong{color:#c9bfff;}
+
+  .pyramid{display:flex;flex-direction:column;align-items:center;gap:6px;margin:28px 0;}
+  .py-row{
+    display:flex;align-items:center;justify-content:center;
+    color:#0b0d14;font-weight:700;font-size:13px;border-radius:8px;padding:12px 0;
+  }
+  .py-1{width:38%;background:linear-gradient(90deg,var(--accent3),#ff8fa6);}
+  .py-2{width:58%;background:linear-gradient(90deg,var(--warn),#ffd08a);}
+  .py-3{width:82%;background:linear-gradient(90deg,var(--accent2),#7fe8e0);}
+  .py-caption{font-size:12.5px;color:var(--text-dim);margin-top:4px;text-align:center;}
+
+  .avoid-list{margin-top:20px;display:grid;gap:12px;}
+  .avoid-item{
+    display:flex;gap:14px;background:var(--card);border:1px solid var(--card-border);
+    border-radius:12px;padding:16px 18px;
+  }
+  .avoid-item .x{color:var(--accent3);font-size:20px;font-weight:800;flex-shrink:0;}
+  .avoid-item h4{margin:0 0 4px;font-size:15px;color:#fff;}
+  .avoid-item p{margin:0;font-size:14px;color:var(--text-dim);}
+
+  hr.divider{border:none;border-top:1px solid var(--card-border);margin:56px 0;}
+
+  footer{
+    text-align:center;padding:40px 24px 64px;
+  }
+  .credit-card{
+    max-width:420px;margin:0 auto;
+    background:linear-gradient(160deg,rgba(124,92,255,0.12),rgba(34,211,199,0.08));
+    border:1px solid var(--card-border);
+    border-radius:20px;padding:32px 28px;
+  }
+  .credit-flag{font-size:26px;margin-bottom:10px;}
+  .credit-name{font-family:'Manrope',sans-serif;font-weight:800;font-size:19px;color:#fff;margin-bottom:14px;}
+  .credit-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;}
+  .credit-links a{
+    color:var(--accent2);text-decoration:none;font-size:14px;font-weight:600;
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid rgba(34,211,199,0.35);padding:8px 16px;border-radius:999px;
+    transition:background 0.15s ease;
+  }
+  .credit-links a:hover{background:rgba(34,211,199,0.12);}
+
+  @media (max-width:640px){
+    .hero h1{font-size:30px;}
+    .toc ol{columns:1;}
+    .card-grid{grid-template-columns:1fr;}
+    .credit-links{flex-direction:column;align-items:center;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="eyebrow">🧭 Guia prático</span>
+    <h1>Como começar um processo e<br>uma cultura de qualidade de software</h1>
+    <p class="lead">Um roteiro objetivo para times e empresas que querem sair do "achismo" e construir qualidade de forma estruturada — com frameworks reconhecidos e métricas que realmente importam.</p>
+  </div>
+
+  <div class="toc">
+    <h3>Neste material</h3>
+    <ol>
+      <li><a href="#intro">Por que qualidade é estratégia, não etapa</a></li>
+      <li><a href="#diagnostico">Diagnóstico: onde o time está hoje</a></li>
+      <li><a href="#frameworks">Frameworks e modelos de referência</a></li>
+      <li><a href="#metricas">Métricas essenciais de qualidade</a></li>
+      <li><a href="#cultura">Construindo a cultura na prática</a></li>
+      <li><a href="#roadmap">Roadmap de implementação (30-60-90)</a></li>
+      <li><a href="#erros">Erros comuns a evitar</a></li>
+    </ol>
+  </div>
+
+  <section id="intro">
+    <span class="tag">01 · Fundamento</span>
+    <h2 class="section-title"><span class="num">1</span>Por que qualidade é estratégia, não etapa</h2>
+    <p class="subtitle">Qualidade de software não é o que o time de QA faz no final do processo. É uma responsabilidade compartilhada, construída desde a concepção do produto.</p>
+    <p>Empresas maduras tratam qualidade como um <strong>atributo de negócio</strong>, com impacto direto em retenção, custo de manutenção e velocidade de entrega. O ponto de partida de qualquer processo de qualidade é entender que ela é construída, não testada ao final — quanto mais cedo um defeito é encontrado no ciclo de desenvolvimento, mais barato é corrigi-lo (princípio conhecido como <strong>shift-left</strong>).</p>
+    <div class="callout">
+      <strong>Regra prática:</strong> o custo de corrigir um bug cresce exponencialmente conforme ele avança pelas fases — de requisitos para design, código, testes e produção. Isso é a base de praticamente todo framework de qualidade moderno.
+    </div>
+  </section>
+
+  <section id="diagnostico">
+    <span class="tag">02 · Ponto de partida</span>
+    <h2 class="section-title"><span class="num">2</span>Diagnóstico: onde o time está hoje</h2>
+    <p class="subtitle">Antes de implantar qualquer processo, é preciso medir a maturidade atual. Sem baseline, não há como provar evolução.</p>
+    <div class="card-grid">
+      <div class="card">
+        <h4><span class="dot"></span>Mapeie o ciclo atual</h4>
+        <p>Como o código chega em produção hoje? Existe code review, testes automatizados, ambiente de homologação, pipeline de CI/CD?</p>
+      </div>
+      <div class="card">
+        <h4><span class="dot"></span>Levante os incidentes</h4>
+        <p>Quantos bugs escapam para produção por mês? Qual o tempo médio de resolução? Isso vira sua linha de base de métricas.</p>
+      </div>
+      <div class="card">
+        <h4><span class="dot"></span>Avalie a maturidade com o TMMi</h4>
+        <p>O <strong>Test Maturity Model integration</strong> classifica a organização em 5 níveis (Inicial, Gerenciado, Definido, Medido e Otimizado), similar ao CMMI, mas focado em testes.</p>
+      </div>
+      <div class="card">
+        <h4><span class="dot"></span>Entenda a percepção do time</h4>
+        <p>Qualidade é vista como "trabalho de outra área" ou como responsabilidade coletiva? Essa percepção é o maior indicador cultural.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="frameworks">
+    <span class="tag">03 · Base técnica</span>
+    <h2 class="section-title"><span class="num">3</span>Frameworks e modelos de referência</h2>
+    <p class="subtitle">Não é preciso inventar a roda. O mercado já validou modelos que servem como base para estruturar o processo.</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h4>🧩 ISO/IEC 25010</h4>
+        <p>Modelo de qualidade de produto de software. Define 8 características: funcionalidade, confiabilidade, usabilidade, eficiência, manutenibilidade, portabilidade, compatibilidade e segurança. Serve como checklist para "o que é qualidade" na prática.</p>
+      </div>
+      <div class="card">
+        <h4>📐 ISO/IEC/IEEE 29119</h4>
+        <p>Padrão internacional de processos, documentação e técnicas de teste de software. Base para padronizar planos de teste, casos de teste e relatórios entre times.</p>
+      </div>
+      <div class="card">
+        <h4>📈 TMMi</h4>
+        <p>Modelo de maturidade de teste em 5 níveis, usado para diagnosticar e evoluir a maturidade de processos de teste de forma incremental e mensurável.</p>
+      </div>
+      <div class="card">
+        <h4>🎓 ISTQB</h4>
+        <p>Corpo de conhecimento e certificação mais reconhecido globalmente em testes de software. Ótimo ponto de partida para nivelar vocabulário e técnicas do time (Foundation Level é o básico recomendado).</p>
+      </div>
+      <div class="card">
+        <h4>🔺 Test Pyramid</h4>
+        <p>Estratégia de automação de Mike Cohn: muitos testes unitários (rápidos e baratos), menos testes de integração, poucos testes E2E (lentos e caros). Evita a "pirâmide invertida", comum em times imaturos.</p>
+      </div>
+      <div class="card">
+        <h4>🔄 Shift-Left / Shift-Right</h4>
+        <p>Shift-left move testes para o início do ciclo (requisitos, design). Shift-right monitora qualidade em produção (observabilidade, feature flags, canary releases). Os dois juntos fecham o ciclo completo.</p>
+      </div>
+      <div class="card">
+        <h4>🥒 BDD (Gherkin)</h4>
+        <p>Behavior Driven Development aproxima negócio, dev e QA com cenários escritos em linguagem natural (Given/When/Then), reduzindo ambiguidade de requisitos.</p>
+      </div>
+      <div class="card">
+        <h4>🚦 Quality Gates / DoD</h4>
+        <p>Critérios objetivos (cobertura mínima, zero bugs críticos, aprovação de code review) que um código precisa cumprir antes de avançar de fase — parte do "Definition of Done".</p>
+      </div>
+    </div>
+
+    <div class="pyramid">
+      <div class="py-row py-1">E2E / UI</div>
+      <div class="py-row py-2">Integração / API</div>
+      <div class="py-row py-3">Unitários</div>
+    </div>
+    <p class="py-caption">Test Pyramid — quanto mais alto, mais lento e caro o teste; quanto mais na base, mais rápido e barato.</p>
+  </section>
+
+  <section id="metricas">
+    <span class="tag">04 · Como medir</span>
+    <h2 class="section-title"><span class="num">4</span>Métricas essenciais de qualidade</h2>
+    <p class="subtitle">Métricas de vaidade (número total de testes escritos, por exemplo) não ajudam. As métricas abaixo combinam qualidade de produto com qualidade de entrega, incluindo as <strong>DORA Metrics</strong> (DevOps Research and Assessment / Google Cloud), padrão de mercado para times de alta performance.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Métrica</th><th>O que mede</th><th>Prioridade</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="metric-name">Defect Density</td>
+            <td>Nº de defeitos por unidade de tamanho (ex: por 1.000 linhas de código ou por módulo). Indica onde concentrar esforço de qualidade.</td>
+            <td><span class="pill med">Média</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Escaped Defects</td>
+            <td>Bugs que chegaram até produção sem serem capturados antes. O indicador mais direto de eficácia do processo de teste.</td>
+            <td><span class="pill high">Alta</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Test Coverage</td>
+            <td>% de código exercitado por testes automatizados. Útil como sinal, mas nunca como meta isolada — cobertura alta não garante ausência de bugs.</td>
+            <td><span class="pill med">Média</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Defect Removal Efficiency (DRE)</td>
+            <td>% de defeitos encontrados antes do release em relação ao total (incluindo os que escaparam). Mede a eficácia geral do processo de QA.</td>
+            <td><span class="pill high">Alta</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Deployment Frequency</td>
+            <td>(DORA) Com que frequência a empresa entrega em produção. Times elite entregam sob demanda, várias vezes ao dia.</td>
+            <td><span class="pill high">Alta</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Lead Time for Changes</td>
+            <td>(DORA) Tempo entre o commit e o código rodando em produção. Reflete a fluidez de todo o pipeline, incluindo os testes.</td>
+            <td><span class="pill high">Alta</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Change Failure Rate</td>
+            <td>(DORA) % de deploys que causam falha em produção e exigem correção ou rollback. Métrica-chave de estabilidade.</td>
+            <td><span class="pill high">Alta</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">MTTR (Mean Time to Recover)</td>
+            <td>(DORA) Tempo médio para restaurar o serviço após uma falha em produção. Mede resiliência, não só prevenção.</td>
+            <td><span class="pill high">Alta</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Flakiness Rate</td>
+            <td>% de testes automatizados que falham de forma inconsistente (sem mudança no código). Testes flaky corroem confiança na automação.</td>
+            <td><span class="pill med">Média</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Cost of Quality (CoQ)</td>
+            <td>Soma de custos de prevenção + avaliação + falhas internas + falhas externas. Mostra o retorno financeiro de investir em qualidade.</td>
+            <td><span class="pill low">Estratégica</span></td>
+          </tr>
+          <tr>
+            <td class="metric-name">Customer-Reported Defects (CSAT/NPS correlato)</td>
+            <td>Volume de tickets de suporte relacionados a bugs. Conecta qualidade técnica à percepção real do usuário.</td>
+            <td><span class="pill high">Alta</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Dica:</strong> comece medindo no máximo 4 a 5 métricas. Escaped Defects, Change Failure Rate, Lead Time e Test Coverage já dão uma visão sólida sem sobrecarregar o time com dashboards.
+    </div>
+  </section>
+
+  <section id="cultura">
+    <span class="tag">05 · Pessoas e processo</span>
+    <h2 class="section-title"><span class="num">5</span>Construindo a cultura na prática</h2>
+    <p class="subtitle">Frameworks e métricas sem mudança de comportamento não sustentam nada. Cultura de qualidade se constrói com ações concretas e repetidas.</p>
+    <div class="card-grid">
+      <div class="card">
+        <h4>🎯 Patrocínio da liderança</h4>
+        <p>Sem apoio explícito da liderança (tempo, orçamento, prioridade no roadmap), qualidade vira o primeiro item cortado sob pressão de prazo.</p>
+      </div>
+      <div class="card">
+        <h4>🧑‍🤝‍🧑 Quality Champions</h4>
+        <p>Um representante de qualidade em cada squad, sem ser necessariamente do time de QA, dissemina práticas e evita silos.</p>
+      </div>
+      <div class="card">
+        <h4>✅ "Qualidade é de todos"</h4>
+        <p>Devs escrevem testes unitários, POs escrevem critérios de aceite testáveis, QA foca em estratégia e casos complexos — não em ser o único "dono" da qualidade.</p>
+      </div>
+      <div class="card">
+        <h4>🔁 Retros de qualidade</h4>
+        <p>Reserve espaço nas retrospectivas para discutir bugs recorrentes, causa raiz e ações preventivas — não só ritmo de entrega.</p>
+      </div>
+      <div class="card">
+        <h4>🤖 Automação com propósito</h4>
+        <p>Automatize o que é repetitivo e estável primeiro (regressão, smoke tests). Testes exploratórios e de usabilidade continuam sendo manuais por natureza.</p>
+      </div>
+      <div class="card">
+        <h4>📊 Métricas visíveis</h4>
+        <p>Dashboards públicos (não punitivos) criam senso de pertencimento e permitem que o time acompanhe sua própria evolução.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <span class="tag">06 · Execução</span>
+    <h2 class="section-title"><span class="num">6</span>Roadmap de implementação (30-60-90 dias)</h2>
+    <p class="subtitle">Um plano realista para sair da teoria e começar a colher resultados em três meses.</p>
+    <div class="timeline">
+      <div class="t-item">
+        <span class="phase-label">Dias 1–30 · Diagnóstico e fundação</span>
+        <h4>Entender o cenário atual e estabelecer a baseline</h4>
+        <ul>
+          <li>Mapear o pipeline atual (dev → homologação → produção)</li>
+          <li>Definir e coletar as primeiras métricas (Escaped Defects, Lead Time)</li>
+          <li>Aplicar um diagnóstico de maturidade (baseado no TMMi)</li>
+          <li>Definir Definition of Done (DoD) mínimo com o time</li>
+        </ul>
+      </div>
+      <div class="t-item">
+        <span class="phase-label">Dias 31–60 · Estruturação</span>
+        <h4>Implantar processos e primeiras automações</h4>
+        <ul>
+          <li>Montar a Test Pyramid: priorizar testes unitários e de API</li>
+          <li>Criar quality gates básicos no pipeline de CI/CD</li>
+          <li>Nomear Quality Champions por squad</li>
+          <li>Padronizar escrita de cenários em BDD para features críticas</li>
+        </ul>
+      </div>
+      <div class="t-item">
+        <span class="phase-label">Dias 61–90 · Consolidação e cultura</span>
+        <h4>Tornar qualidade parte do ritmo do time</h4>
+        <ul>
+          <li>Incluir métricas DORA no dashboard de time e liderança</li>
+          <li>Rodar a primeira retro dedicada a qualidade e causa raiz</li>
+          <li>Revisar cobertura de testes e taxa de flakiness</li>
+          <li>Ajustar metas com base nos dados reais coletados</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="erros">
+    <span class="tag">07 · Atenção</span>
+    <h2 class="section-title"><span class="num">7</span>Erros comuns a evitar</h2>
+    <div class="avoid-list">
+      <div class="avoid-item">
+        <span class="x">✕</span>
+        <div>
+          <h4>Tratar qualidade como responsabilidade só do QA</h4>
+          <p>Gera gargalo, sobrecarga e cultura de "jogar por cima do muro".</p>
+        </div>
+      </div>
+      <div class="avoid-item">
+        <span class="x">✕</span>
+        <div>
+          <h4>Perseguir 100% de cobertura de testes</h4>
+          <p>Cobertura alta com testes fracos dá falsa sensação de segurança. Priorize valor sobre número.</p>
+        </div>
+      </div>
+      <div class="avoid-item">
+        <span class="x">✕</span>
+        <div>
+          <h4>Usar métricas para punir pessoas</h4>
+          <p>Métricas devem orientar decisões de processo, nunca avaliar desempenho individual — isso gera manipulação de números.</p>
+        </div>
+      </div>
+      <div class="avoid-item">
+        <span class="x">✕</span>
+        <div>
+          <h4>Implantar tudo de uma vez</h4>
+          <p>Framework demais, métrica demais e ferramenta demais ao mesmo tempo gera resistência. Comece pequeno e evolua.</p>
+        </div>
+      </div>
+      <div class="avoid-item">
+        <span class="x">✕</span>
+        <div>
+          <h4>Ignorar a pirâmide de testes</h4>
+          <p>Times que investem só em testes E2E constroem suítes lentas, caras e frágeis — o oposto do que a automação deveria entregar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <footer>
+    <div class="credit-card">
+      <div class="credit-name">👩🏽‍💻 Dani Cavalcanti · Quality Engineer &amp; SDET</div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

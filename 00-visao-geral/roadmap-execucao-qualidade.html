@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap de Execução — Implementação da Cultura de Qualidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0d14;
+    --card:#161a26;
+    --card-border:#242a3a;
+    --text:#e8eaf0;
+    --text-dim:#9aa1b4;
+    --accent:#7c5cff;
+    --accent2:#22d3c7;
+    --accent3:#ff6b8a;
+    --warn:#ffb454;
+    --good:#4ade80;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(124,92,255,0.18), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(34,211,199,0.14), transparent 40%),
+      var(--bg);
+    color:var(--text);
+    line-height:1.65;
+  }
+  h1,h2,h3,h4{font-family:'Manrope',sans-serif;font-weight:800;letter-spacing:-0.01em;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+
+  .hero{padding:80px 0 48px;text-align:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(124,92,255,0.12);
+    border:1px solid rgba(124,92,255,0.35);
+    color:#c9bfff;
+    font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;
+    padding:6px 14px;border-radius:999px;margin-bottom:22px;
+  }
+  .hero h1{font-size:40px;line-height:1.15;margin:0 0 18px;
+    background:linear-gradient(120deg,#fff 20%,#c9bfff 60%,#7fe8e0 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{font-size:17px;color:var(--text-dim);max-width:680px;margin:0 auto;}
+
+  .toc{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    padding:24px 28px;
+    margin:36px 0 56px;
+  }
+  .toc h3{margin:0 0 14px;font-size:15px;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em;}
+  .toc ol{margin:0;padding-left:20px;columns:2;column-gap:32px;}
+  .toc li{margin-bottom:8px;font-size:14.5px;}
+  .toc a{color:var(--text);text-decoration:none;}
+  .toc a:hover{color:var(--accent2);}
+
+  .phase-block{margin-bottom:56px;scroll-margin-top:24px;}
+  .phase-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;flex-wrap:wrap;}
+  .phase-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:40px;height:40px;border-radius:12px;flex-shrink:0;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#0b0d14;font-family:'Manrope',sans-serif;font-weight:800;font-size:16px;
+  }
+  .phase-head h2{font-size:24px;margin:0;}
+  .phase-meta{
+    display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px 54px;
+  }
+  .meta-pill{
+    font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;
+    padding:4px 12px;border-radius:999px;
+  }
+  .meta-pill.when{background:rgba(124,92,255,0.15);color:#c9bfff;}
+  .meta-pill.owner{background:rgba(34,211,199,0.15);color:var(--accent2);}
+  .phase-goal{margin:0 0 18px 54px;color:var(--text-dim);font-size:15px;max-width:760px;}
+
+  .task-list{margin-left:54px;display:flex;flex-direction:column;gap:10px;}
+  .task{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--card-border);
+    border-radius:10px;padding:13px 16px;
+  }
+  .task .box{
+    width:18px;height:18px;border-radius:5px;border:2px solid var(--accent2);
+    flex-shrink:0;margin-top:2px;
+  }
+  .task .txt{font-size:14.5px;color:#d7dae4;}
+  .task .txt strong{color:#fff;}
+
+  .deliverable{
+    margin:16px 0 0 54px;
+    border-left:3px solid var(--good);
+    background:rgba(74,222,128,0.07);
+    padding:12px 18px;border-radius:0 10px 10px 0;
+    font-size:14px;color:#d7dae4;max-width:760px;
+  }
+  .deliverable strong{color:var(--good);}
+
+  .metric-tag{
+    margin:12px 0 0 54px;
+    font-size:13px;color:var(--text-dim);
+  }
+  .metric-tag span{
+    display:inline-block;background:rgba(255,180,84,0.12);color:var(--warn);
+    padding:2px 10px;border-radius:999px;font-weight:600;margin-right:6px;
+  }
+
+  .report-template{
+    margin-left:54px;
+    background:var(--card);border:1px solid var(--card-border);border-radius:14px;
+    padding:22px 24px;max-width:760px;
+  }
+  .report-template h4{margin:0 0 12px;font-size:15px;color:#fff;}
+  .report-template ol{margin:0;padding-left:20px;color:#d7dae4;font-size:14.5px;}
+  .report-template li{margin-bottom:8px;}
+  .report-template li strong{color:#fff;}
+
+  .cadence-grid{margin-left:54px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;}
+  .cadence-card{
+    background:var(--card);border:1px solid var(--card-border);border-radius:12px;
+    padding:16px 18px;text-align:center;
+  }
+  .cadence-card .freq{font-family:'Manrope',sans-serif;font-weight:800;color:var(--accent2);font-size:15px;margin-bottom:4px;}
+  .cadence-card p{margin:0;font-size:13px;color:var(--text-dim);}
+
+  hr.divider{border:none;border-top:1px solid var(--card-border);margin:48px 0;}
+
+  .summary-table{margin-top:20px;}
+  .table-wrap{background:var(--card);border:1px solid var(--card-border);border-radius:14px;overflow:hidden;padding:6px 8px;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  thead th{
+    text-align:left;color:var(--text-dim);font-weight:600;font-size:12px;
+    text-transform:uppercase;letter-spacing:0.04em;
+    border-bottom:1px solid var(--card-border);padding:10px 12px;
+  }
+  tbody td{padding:11px 12px;border-bottom:1px solid var(--card-border);color:#d7dae4;vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody td.f{color:#fff;font-weight:600;white-space:nowrap;}
+  .status{font-size:11px;font-weight:700;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:rgba(154,161,180,0.15);color:var(--text-dim);}
+
+  footer{text-align:center;padding:40px 24px 64px;}
+  .credit-card{
+    max-width:420px;margin:0 auto;
+    background:linear-gradient(160deg,rgba(124,92,255,0.12),rgba(34,211,199,0.08));
+    border:1px solid var(--card-border);
+    border-radius:20px;padding:28px 28px;
+  }
+  .credit-name{font-family:'Manrope',sans-serif;font-weight:800;font-size:17px;color:#fff;margin-bottom:12px;}
+  .credit-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;}
+  .credit-links a{
+    color:var(--accent2);text-decoration:none;font-size:14px;font-weight:600;
+    display:inline-flex;align-items:center;gap:6px;
+    border:1px solid rgba(34,211,199,0.35);padding:8px 16px;border-radius:999px;
+  }
+
+  @media (max-width:680px){
+    .hero h1{font-size:28px;}
+    .toc ol{columns:1;}
+    .phase-meta, .phase-goal, .task-list, .deliverable, .metric-tag, .report-template, .cadence-grid{margin-left:0;}
+    .cadence-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="hero">
+    <span class="eyebrow">🗺️ Plano de execução</span>
+    <h1>Roadmap de execução: do treinamento dos Devs ao report de métricas</h1>
+    <p class="lead">Passo a passo prático para você, como SDET, coordenar a implementação da cultura de qualidade — o que fazer em cada fase, o que entregar e como medir.</p>
+  </div>
+
+  <div class="toc">
+    <h3>Fases do roadmap</h3>
+    <ol>
+      <li><a href="#f0">Fase 0 — Alinhamento e patrocínio</a></li>
+      <li><a href="#f1">Fase 1 — Diagnóstico e baseline</a></li>
+      <li><a href="#f2">Fase 2 — Treinamento dos Devs</a></li>
+      <li><a href="#f3">Fase 3 — Padrões e Quality Gates</a></li>
+      <li><a href="#f4">Fase 4 — Automação estruturada</a></li>
+      <li><a href="#f5">Fase 5 — Coleta de métricas e dashboard</a></li>
+      <li><a href="#f6">Fase 6 — Report de métricas</a></li>
+      <li><a href="#f7">Fase 7 — Ritual contínuo</a></li>
+      <li><a href="#resumo">Checklist resumo</a></li>
+    </ol>
+  </div>
+
+  <!-- FASE 0 -->
+  <div class="phase-block" id="f0">
+    <div class="phase-head"><span class="phase-num">0</span><h2>Alinhamento e patrocínio</h2></div>
+    <div class="phase-meta">
+      <span class="meta-pill when">Antes de começar · 3-5 dias</span>
+      <span class="meta-pill owner">Você (SDET)</span>
+    </div>
+    <p class="phase-goal">Garantir apoio da liderança e clareza sobre seu papel de coordenação antes de mexer no dia a dia do time.</p>
+    <div class="task-list">
+      <div class="task"><span class="box"></span><span class="txt">Apresentar o material de cultura de qualidade para a liderança e obter aval formal (tempo do time, prioridade no roadmap).</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Comunicar ao time de Devs que <strong>eles</strong> passam a ser donos da execução da qualidade — você coordena e mede.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Definir com o gestor um horário fixo semanal/quinzenal para revisão de qualidade (vai virar o ritual da Fase 7).</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Escolher a ferramenta de dashboard/report que você vai usar (planilha, Grafana, DataDog, LinearB etc.).</span></div>
+    </div>
+    <div class="deliverable"><strong>Entregável:</strong> comunicado curto (Slack/e-mail) anunciando o início do processo, com objetivo, prazos macro e o que muda no dia a dia.</div>
+  </div>
+
+  <!-- FASE 1 -->
+  <div class="phase-block" id="f1">
+    <div class="phase-head"><span class="phase-num">1</span><h2>Diagnóstico e baseline</h2></div>
+    <div class="phase-meta">
+      <span class="meta-pill when">Semana 1-2</span>
+      <span class="meta-pill owner">Você (SDET)</span>
+    </div>
+    <p class="phase-goal">Medir o ponto de partida antes de qualquer mudança — sem baseline não dá para provar evolução depois.</p>
+    <div class="task-list">
+      <div class="task"><span class="box"></span><span class="txt">Levantar dados dos últimos 3 meses: bugs em produção, tempo de correção, deploys realizados, incidentes.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Rodar autoavaliação de maturidade com base no TMMi (nível 1 a 5) com o time.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Mapear o pipeline atual: existe CI/CD? Existe teste automatizado? Existe code review formal?</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Calcular a baseline das métricas prioritárias: Escaped Defects, Lead Time, Change Failure Rate, Test Coverage.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Fazer 2-3 conversas rápidas (1:1) com Devs para entender percepção atual sobre qualidade.</span></div>
+    </div>
+    <div class="deliverable"><strong>Entregável:</strong> documento de baseline (1-2 páginas) com nível de maturidade atual e números de partida das métricas.</div>
+    <div class="metric-tag"><span>Baseline</span>Escaped Defects · Lead Time · Change Failure Rate · Test Coverage</div>
+  </div>
+
+  <!-- FASE 2 -->
+  <div class="phase-block" id="f2">
+    <div class="phase-head"><span class="phase-num">2</span><h2>Treinamento dos Devs</h2></div>
+    <div class="phase-meta">
+      <span class="meta-pill when">Semana 3-4</span>
+      <span class="meta-pill owner">Você conduz · Devs praticam</span>
+    </div>
+    <p class="phase-goal">Nivelar o time para que cada Dev consiga escrever e manter seus próprios testes com qualidade — aqui você atua como instrutor.</p>
+    <div class="task-list">
+      <div class="task"><span class="box"></span><span class="txt"><strong>Workshop 1 — Fundamentos:</strong> por que qualidade é de todos, custo de corrigir bugs tarde, visão geral da Test Pyramid (1h).</span></div>
+      <div class="task"><span class="box"></span><span class="txt"><strong>Workshop 2 — TDD na prática:</strong> escrever teste antes do código, mão na massa com exemplos reais do produto (1h30).</span></div>
+      <div class="task"><span class="box"></span><span class="txt"><strong>Workshop 3 — BDD/Gherkin:</strong> como escrever cenários Given/When/Then para as features do time (1h).</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Criar e compartilhar um guia curto de "boas práticas de teste unitário" (nomenclatura, estrutura, o que testar).</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Definir e publicar o checklist de code review com foco em qualidade (testes, tratamento de erro, legibilidade).</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Acompanhar os 2-3 primeiros PRs de cada Dev aplicando o novo padrão, dando feedback direto.</span></div>
+    </div>
+    <div class="deliverable"><strong>Entregável:</strong> guia de boas práticas + checklist de code review publicados no repositório/wiki do time; registro de presença nos workshops.</div>
+  </div>
+
+  <!-- FASE 3 -->
+  <div class="phase-block" id="f3">
+    <div class="phase-head"><span class="phase-num">3</span><h2>Padrões e Quality Gates</h2></div>
+    <div class="phase-meta">
+      <span class="meta-pill when">Semana 5-6</span>
+      <span class="meta-pill owner">Você define · Devs implementam</span>
+    </div>
+    <p class="phase-goal">Transformar boas práticas em critérios objetivos e automáticos, tirando a subjetividade da aprovação de código.</p>
+    <div class="task-list">
+      <div class="task"><span class="box"></span><span class="txt">Definir o Definition of Done (DoD) mínimo em conjunto com o time (ex: testes escritos, cobertura mínima, sem bug crítico).</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Configurar cobertura mínima de testes obrigatória no pipeline (ex: 70-80% em código novo).</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Adicionar análise estática (lint, SonarQube ou similar) como etapa obrigatória do PR.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Configurar o quality gate para bloquear merge se os critérios não forem atendidos.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Comunicar o novo padrão e dar um período de adaptação (1-2 sprints) antes de bloquear de fato.</span></div>
+    </div>
+    <div class="deliverable"><strong>Entregável:</strong> pipeline com quality gate ativo + documento de DoD assinado/acordado com o time.</div>
+  </div>
+
+  <!-- FASE 4 -->
+  <div class="phase-block" id="f4">
+    <div class="phase-head"><span class="phase-num">4</span><h2>Automação estruturada</h2></div>
+    <div class="phase-meta">
+      <span class="meta-pill when">Semana 7-8</span>
+      <span class="meta-pill owner">Você arquiteta · Time contribui</span>
+    </div>
+    <p class="phase-goal">Estruturar a automação de testes de integração e E2E dos fluxos críticos, evitando pirâmide invertida.</p>
+    <div class="task-list">
+      <div class="task"><span class="box"></span><span class="txt">Mapear os 5-10 fluxos mais críticos do produto (maior impacto de negócio/risco).</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Montar/ajustar o framework de automação E2E (ex: Playwright/Cypress) com estrutura reutilizável.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Escrever os primeiros testes E2E dos fluxos críticos, com Devs contribuindo nos cenários dos módulos que constroem.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Integrar os testes de integração/E2E ao pipeline de CI/CD, rodando em cada PR ou nightly.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Monitorar e tratar testes flaky logo no início, antes que corroam a confiança na suíte.</span></div>
+    </div>
+    <div class="deliverable"><strong>Entregável:</strong> suíte de testes E2E rodando no pipeline cobrindo os fluxos críticos priorizados.</div>
+    <div class="metric-tag"><span>Acompanhar</span>Flakiness Rate</div>
+  </div>
+
+  <!-- FASE 5 -->
+  <div class="phase-block" id="f5">
+    <div class="phase-head"><span class="phase-num">5</span><h2>Coleta de métricas e dashboard</h2></div>
+    <div class="phase-meta">
+      <span class="meta-pill when">Semana 9-10</span>
+      <span class="meta-pill owner">Você (SDET)</span>
+    </div>
+    <p class="phase-goal">Tornar as métricas visíveis e automáticas, saindo de coleta manual para um dashboard vivo.</p>
+    <div class="task-list">
+      <div class="task"><span class="box"></span><span class="txt">Conectar as fontes de dados: pipeline de CI/CD, ferramenta de cobertura, sistema de incidentes/tickets.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Montar o dashboard com as métricas prioritárias: Deployment Frequency, Lead Time, Change Failure Rate, MTTR, Test Coverage, Escaped Defects.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Definir metas realistas por métrica com base na baseline da Fase 1 (evolução incremental, não salto brusco).</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Deixar o dashboard público/acessível para todo o time (não só liderança).</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Testar o dashboard por 1-2 semanas e ajustar o que estiver com ruído ou dado incorreto.</span></div>
+    </div>
+    <div class="deliverable"><strong>Entregável:</strong> dashboard ativo e acessível ao time, atualizado automaticamente.</div>
+  </div>
+
+  <!-- FASE 6 -->
+  <div class="phase-block" id="f6">
+    <div class="phase-head"><span class="phase-num">6</span><h2>Report de métricas</h2></div>
+    <div class="phase-meta">
+      <span class="meta-pill when">Semana 11-12 · depois recorrente</span>
+      <span class="meta-pill owner">Você (SDET)</span>
+    </div>
+    <p class="phase-goal">Traduzir os dados do dashboard em um report periódico, objetivo e voltado à decisão — não um relatório engavetado.</p>
+    <div class="task-list">
+      <div class="task"><span class="box"></span><span class="txt">Definir o público do report (time, liderança direta, diretoria) e ajustar nível de detalhe para cada um.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Montar o template do report (estrutura abaixo) e validar com o gestor.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Gerar o primeiro report comparando baseline (Fase 1) vs. situação atual.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Apresentar o report ao vivo na cerimônia definida na Fase 0 — não só enviar por escrito.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Registrar 1-3 ações concretas derivadas dos números (ex: "reduzir flakiness em X testes até a próxima quinzena").</span></div>
+    </div>
+
+    <div class="report-template">
+      <h4>📋 Estrutura sugerida do report</h4>
+      <ol>
+        <li><strong>Resumo executivo:</strong> 3-4 linhas com o status geral e principal destaque do período.</li>
+        <li><strong>DORA Metrics:</strong> Deployment Frequency, Lead Time, Change Failure Rate, MTTR — com variação vs. período anterior.</li>
+        <li><strong>Qualidade de entrega:</strong> Escaped Defects, Test Coverage, Flakiness Rate.</li>
+        <li><strong>Destaques do período:</strong> o que melhorou, o que piorou, causa raiz identificada.</li>
+        <li><strong>Ações e próximos passos:</strong> lista curta e objetiva de ações para o próximo ciclo.</li>
+      </ol>
+    </div>
+
+    <div class="deliverable" style="margin-top:16px;"><strong>Entregável:</strong> template de report reutilizável + primeiro report publicado e apresentado.</div>
+
+    <p class="phase-goal" style="margin-top:22px;">Cadência recomendada de publicação:</p>
+    <div class="cadence-grid">
+      <div class="cadence-card"><div class="freq">Semanal</div><p>Atualização rápida do dashboard nas dailies/plannings do time</p></div>
+      <div class="cadence-card"><div class="freq">Quinzenal/Mensal</div><p>Report formal com análise e ações para o time e gestor direto</p></div>
+      <div class="cadence-card"><div class="freq">Trimestral</div><p>Report executivo com evolução de maturidade (TMMi) para liderança</p></div>
+    </div>
+  </div>
+
+  <!-- FASE 7 -->
+  <div class="phase-block" id="f7">
+    <div class="phase-head"><span class="phase-num">7</span><h2>Ritual contínuo</h2></div>
+    <div class="phase-meta">
+      <span class="meta-pill when">Contínuo, a partir do mês 4</span>
+      <span class="meta-pill owner">Você facilita · Time participa</span>
+    </div>
+    <p class="phase-goal">Manter a cultura viva depois da implementação inicial, evitando que o processo se perca com o tempo.</p>
+    <div class="task-list">
+      <div class="task"><span class="box"></span><span class="txt">Conduzir retrospectiva de qualidade mensal, com foco em causa raiz dos principais bugs/incidentes.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Revisitar as metas de métricas a cada trimestre e ajustar conforme evolução do time.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Reaplicar o diagnóstico de maturidade TMMi a cada 6-12 meses e comparar com a baseline.</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Revisar e atualizar o guia de boas práticas conforme o time evolui (novas ferramentas, novos padrões).</span></div>
+      <div class="task"><span class="box"></span><span class="txt">Celebrar publicamente evoluções nas métricas — reforça a cultura sem precisar de punição.</span></div>
+    </div>
+    <div class="deliverable"><strong>Entregável:</strong> ritual fixo no calendário do time + histórico de reports para acompanhar tendência ao longo do tempo.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- RESUMO -->
+  <div class="phase-block" id="resumo">
+    <div class="phase-head"><h2 style="margin-left:0;">✅ Checklist resumo</h2></div>
+    <div class="summary-table">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Fase</th><th>Quando</th><th>Principal entregável</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="f">0. Alinhamento</td><td>3-5 dias</td><td>Aval da liderança + comunicado ao time</td><td><span class="status">A fazer</span></td></tr>
+            <tr><td class="f">1. Diagnóstico</td><td>Semana 1-2</td><td>Documento de baseline</td><td><span class="status">A fazer</span></td></tr>
+            <tr><td class="f">2. Treinamento</td><td>Semana 3-4</td><td>Guia de boas práticas + checklist de review</td><td><span class="status">A fazer</span></td></tr>
+            <tr><td class="f">3. Quality Gates</td><td>Semana 5-6</td><td>Pipeline com gate ativo + DoD</td><td><span class="status">A fazer</span></td></tr>
+            <tr><td class="f">4. Automação</td><td>Semana 7-8</td><td>Suíte E2E dos fluxos críticos</td><td><span class="status">A fazer</span></td></tr>
+            <tr><td class="f">5. Dashboard</td><td>Semana 9-10</td><td>Dashboard ativo e público</td><td><span class="status">A fazer</span></td></tr>
+            <tr><td class="f">6. Report</td><td>Semana 11-12</td><td>Template + primeiro report publicado</td><td><span class="status">A fazer</span></td></tr>
+            <tr><td class="f">7. Ritual contínuo</td><td>A partir do mês 4</td><td>Retro mensal + reavaliação TMMi periódica</td><td><span class="status">A fazer</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="credit-card">
+      <div class="credit-name">👩🏽‍💻 Dani Cavalcanti · Quality Engineer &amp; SDET</div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>
